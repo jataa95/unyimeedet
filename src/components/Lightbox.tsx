@@ -4,6 +4,7 @@ import Image from "next/image";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Work } from "@/content/site";
 import { site } from "@/content/site";
+import { Btn } from "./Button";
 
 type Ctx = { open: (work: Work, index?: number) => void };
 const LightboxCtx = createContext<Ctx>({ open: () => {} });
@@ -81,16 +82,16 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
                 </button>
               </span>
             )}
-            <a
+            <Btn
               href="#enquire"
-              className="btn btn--small"
+              size="small"
               onClick={() => {
                 enquireAbout(work.title);
                 close();
               }}
             >
               Enquire about this work
-            </a>
+            </Btn>
           </div>
         </div>
       )}

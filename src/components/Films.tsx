@@ -60,7 +60,7 @@ function FilmCard({ film }: { film: Film }) {
 
 export function Films() {
   return (
-    <div className="films__rail">
+    <div className="films__grid">
       {films.map((f) => (
         <FilmCard key={f.src} film={f} />
       ))}
